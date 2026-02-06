@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slider with Circular Timer</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+    background:#f5f6f8;
+}
+
+.testimonial-section{
+    padding:60px 20px;
+}
+
+.main-title{
+    font-size:40px;
+    font-weight:800;
+}
+
+.desc{
+    margin-top:15px;
+    line-height:1.7;
+}
+
+.profile-info{
+    margin-top:20px;
+    font-size:22px;
+    font-weight:600;
+}
+
+.company{
+    color:#4285F4;
+}
+
+/* --- UPDATED IMAGE CSS --- */
+.testimonial-img{
+    width: 100%;
+    max-width: 420px;
+    
+    /* 1. Force a consistent height */
+    height: 450px; 
+    
+    /* 2. Crop the image to fill the box without stretching */
+    object-fit: cover; 
+    
+    /* 3. Optional: Align position if cropping heads off */
+    object-position: top center; 
+
+    border-radius: 15px;
+}
+
+/* Thumbnail */
+.thumb-container{
+    margin-top:30px;
+    text-align:center;
+}
+
+.thumb{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    object-fit:cover;
+    margin:8px;
+    cursor:pointer;
+    padding:4px;
+    background: conic-gradient(#0d6efd 0deg, #ddd 0deg);
+    transition: transform 0.2s; 
+}
+
+.thumb:active {
+    transform: scale(0.95);
+}
+</style>
+
+</head>
+
+<body>
+
+<section class="testimonial-section container">
+
+    <div id="testimonialSlider"
+         class="carousel slide"
+         data-bs-ride="false"
+         data-bs-interval="false">
+
+        <div class="carousel-inner">
+
+            <div class="carousel-item active">
+                <div class="row align-items-center">
+                    <div class="col-md-7">
+                        <div class="main-title">SALMAN KHAN</div>
+                        <p class="desc">
+                        Salman Salim Khan is an Indian actor, film producer, and television personality who predominantly works in Hindi films. In a career spanning over three decades, his awards include two National Film Awards as a film producer, and two Filmfare Awards as an actor</p>
+                        <div class="profile-info">
+                        Actor • <span class="company">Film Industry</span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-5 text-center">
+                        <img src="/image/salman-khan-1991-12-09-2017-01-53-43.avif" class="testimonial-img">
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <div class="row align-items-center">
+                    <div class="col-md-7">
+                        <div class="main-title">AAMIR KHAN  </div>
+                        <p class="desc">
+Aamir Hussain Khan is an Indian actor, filmmaker, and television personality who works in Hindi films. Referred to as "Mr. Perfectionist" in the media, through his career spanning over 30 years, Khan has established himself as one of the most notable actors of Indian cinema.                        <div class="profile-info">
+                        Actor • <span class="company">Film Industry</span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-5 text-center">
+                        <img src="/image/aamir.jpg" class="testimonial-img">
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <div class="row align-items-center">
+                    <div class="col-md-7">
+                        <div class="main-title">AJAY DEVGAN</div>
+                        <p class="desc">
+Vishal Virender Devgan, known professionally as Ajay Devgn, is an Indian actor, film director and producer who works in Hindi films. He has appeared in over 100 films and has won numerous accolades, including four National Film Awards and four Filmfare Awards.                        <div class="profile-info">
+                    Actor • <span class="company">Film Industry</span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-5 text-center">
+                        <img src="/image/ajay.jpg" class="testimonial-img">
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <div class="row align-items-center">
+                    <div class="col-md-7">
+                        <div class="main-title">SHAH RUKH KHAN</div>
+                        <p class="desc">
+Shah Rukh Khan, popularly known by the initials SRK, is an Indian actor and film producer renowned for his work in Hindi cinema.                        <div class="profile-info">
+                        Actor • <span class="company">Film Industry</span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-5 text-center">
+                        <img src="/image/sharukh.jpg" class="testimonial-img">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="thumb-container">
+        <img src="/image/salman-khan-1991-12-09-2017-01-53-43.avif" class="thumb" data-index="0">
+        <img src="/image/aamir.jpg" class="thumb" data-index="1">
+        <img src="/image/ajay.jpg" class="thumb" data-index="2">
+        <img src="/image/sharukh.jpg" class="thumb" data-index="3">
+    </div>
+
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // 1. Initialize Bootstrap Carousel manually
+    const slider = document.querySelector('#testimonialSlider');
+    const carousel = new bootstrap.Carousel(slider); 
+    const thumbs = document.querySelectorAll('.thumb');
+
+    // 2. Configuration
+    const slideDuration = 4000; // Total time per slide (4000ms)
+    const frameRate = 50;       // Animation update frequency (50ms)
+    const step = 360 / (slideDuration / frameRate); // Degrees to move per frame
+
+    let progress = 0;
+    let activeIndex = 0;
+    let circleTimer;
+
+    // --- Core Functions ---
+
+    /* Reset all thumbs to gray */
+    function resetThumbs() {
+        thumbs.forEach(t =>
+            t.style.background = "conic-gradient(#0d6efd 0deg, #ddd 0deg)"
+        );
+    }
+
+    /* Animation Loop */
+    function animateCircle() {
+        progress += step;
+
+        // Visual Update
+        if(thumbs[activeIndex]) {
+            thumbs[activeIndex].style.background =
+                `conic-gradient(#0d6efd ${progress}deg, #ddd 0deg)`;
+        }
+
+        // Logic Check: Time to move?
+        if (progress >= 360) {
+            progress = 0;
+            clearInterval(circleTimer); // Pause timer briefly
+            carousel.next();            // Trigger the slide move
+        }
+    }
+
+    /* Start/Restart Timer */
+    function startCircle() {
+        clearInterval(circleTimer); // Clear old interval
+        circleTimer = setInterval(animateCircle, frameRate);
+    }
+
+    // --- Event Listeners ---
+
+    // 1. When the slide STARTS to transition
+    slider.addEventListener('slide.bs.carousel', function (e) {
+        activeIndex = e.to; // Update the index
+        progress = 0;       // Reset progress
+        resetThumbs();      // Reset visuals
+        startCircle();      // Restart timer immediately
+    });
+
+    // 2. Manual Click on Thumbs
+    thumbs.forEach((thumb, index) => {
+        thumb.addEventListener('click', () => {
+            if(index !== activeIndex) { // Only if clicking a different slide
+                progress = 0;
+                activeIndex = index;
+                carousel.to(index); // Move carousel
+            }
+        });
+    });
+
+    // --- Init ---
+    startCircle();
+
+</script>
+
+</body>
+</html>
